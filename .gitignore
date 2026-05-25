@@ -1,0 +1,27 @@
+# Ambientes e Dependências Locais
+node_modules/
+infra/node_modules/
+.venv/
+infra/.venv/
+
+# Caches de execução
+__pycache__/
+*.pyc
+.pytest_cache/
+infra/cdk.out/
+.cdk.staging/
+
+# Artefatos temporários de build do TypeScript
+infra/bin/*.js
+infra/bin/*.d.ts
+infra/bin/*.js.map
+infra/lib/*.js
+infra/lib/*.d.ts
+infra/lib/*.js.map
+infra/test/*.js
+infra/test/*.d.ts
+infra/test/*.js.map
+
+# Arquivos de ambiente locais
+.env
+.DS_Store
