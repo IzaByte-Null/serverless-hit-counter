@@ -193,28 +193,7 @@ Calculado via [AWS Pricing Calculator](https://calculator.aws) para execuções 
 
 ---
 
-## Limitações conhecidas
 
-**Gargalo de escrita (DynamoDB Hot Key)**
-
-O contador usa uma única chave de partição fixa (`id: 'hits'`). Isso centraliza todas as gravações na mesma partição lógica do DynamoDB. O limite é de aproximadamente **1.000 gravações por segundo** nessa partição.
-
-Se a campanha viralizar acima desse volume, o DynamoDB começa a retornar erros de throttling (`ProvisionedThroughputExceededException`).
-
-**Mitigação futura:** aplicar _Write Sharding_ (sufixo aleatório na chave de partição) ou injetar uma fila assíncrona (Amazon SQS) na frente do DynamoDB.
-
----
-
-## Melhorias futuras
-
-- **CloudFront** — CDN para cache e latência global reduzida
-- **Route 53** — domínio customizado (`api.suaempresa.com`)
-- **API Key ou Cognito** — autenticação para endpoints administrativos
-- **CloudWatch Alarms** — alertas automáticos para erros e latência alta
-- **CI/CD** — GitHub Actions + CDK Pipelines para deploy automatizado
-- **AWS WAF** — proteção contra abuso e ataques
-
----
 
 ## Referências
 
